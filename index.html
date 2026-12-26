@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Little Wins — Chore Tracker</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+    <div class="shell">
+      <header class="top">
+        <div class="brand">
+          <div class="logo">✓</div>
+          <div>
+            <h1>Little Wins</h1>
+            <div class="sub">A calmer way to keep on top of chores</div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button
+            class="btn secondary"
+            id="resetBtn"
+            title="Restore the sample chores"
+          >
+            Reset examples</button
+          ><button class="btn" id="newBtn">＋ Add a chore</button>
+        </div>
+      </header>
+      <section class="summary" aria-label="Chore summary">
+        <div class="stat">
+          <div class="stat-label">To do</div>
+          <div class="stat-num" id="todoNum">0</div>
+          <div class="stat-note">Ready to get started</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Can wait</div>
+          <div class="stat-num" id="waitNum">0</div>
+          <div class="stat-note">For another moment</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Done</div>
+          <div class="stat-num" id="doneNum">0</div>
+          <div class="stat-note">Look at you go ✨</div>
+        </div>
+      </section>
+      <main class="board" id="board">
+        <section class="column" data-status="todo">
+          <div class="col-head">
+            <div class="col-title">
+              <span class="dot" style="background: #ef9c55"></span>To do
+            </div>
+            <span class="count" id="todoCount">0</span>
+          </div>
+          <div class="cards" id="todoCards"></div>
+          <button class="add" data-add="todo">＋ Add to To do</button>
+        </section>
+        <section class="column" data-status="wait">
+          <div class="col-head">
+            <div class="col-title">
+              <span class="dot" style="background: #8c83e8"></span>Can wait
+            </div>
+            <span class="count" id="waitCount">0</span>
+          </div>
+          <div class="cards" id="waitCards"></div>
+          <button class="add" data-add="wait">＋ Add to Can wait</button>
+        </section>
+        <section class="column" data-status="done">
+          <div class="col-head">
+            <div class="col-title">
+              <span class="dot" style="background: #48b99a"></span>Done
+            </div>
+            <span class="count" id="doneCount">0</span>
+          </div>
+          <div class="cards" id="doneCards"></div>
+          <button class="add" data-add="done">＋ Add to Done</button>
+        </section>
+      </main>
+      <p class="hint">
+        Your changes save automatically in this browser on this device.
+      </p>
+    </div>
+    <div
+      class="modal-back"
+      id="modalBack"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+      <form class="modal" id="taskForm">
+        <h2 id="modalTitle">Add a chore</h2>
+        <input type="hidden" id="taskId" />
+        <div class="field">
+          <label for="taskTitle">Chore name</label
+          ><input
+            id="taskTitle"
+            maxlength="90"
+            required
+            placeholder="e.g. Tidy the desk"
+          />
+        </div>
+        <div class="field">
+          <label for="taskNote">Details (optional)</label
+          ><textarea
+            id="taskNote"
+            maxlength="300"
+            placeholder="Add a helpful note…"
+          ></textarea>
+        </div>
+        <div class="field">
+          <label for="taskDue">Due date (optional)</label
+          ><input id="taskDue" type="date" />
+        </div>
+        <div class="field">
+          <label for="taskStatus">List</label
+          ><select id="taskStatus">
+            <option value="todo">To do</option>
+            <option value="wait">Can wait</option>
+            <option value="done">Done</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn secondary" id="cancelBtn">
+            Cancel</button
+          ><button class="btn" type="submit">Save chore</button>
+        </div>
+      </form>
+    </div>
+    <script src="./script.js"></script>
+  </body>
+</html>
